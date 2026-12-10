@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(morganos-desktop VERSION 0.2.1 LANGUAGES NONE)
+project(morganos-desktop VERSION 0.2.2 LANGUAGES NONE)
 
 include(GNUInstallDirs)
 
@@ -31,6 +31,27 @@ install(FILES
 
 install(DIRECTORY sddm/morganos-glass
     DESTINATION "${CMAKE_INSTALL_DATADIR}/sddm/themes"
+)
+
+install(DIRECTORY plasma/look-and-feel/org.morganos.liquidglass
+    DESTINATION "${CMAKE_INSTALL_DATADIR}/plasma/look-and-feel"
+)
+
+install(DIRECTORY
+    plasma/plasmoids/org.morganos.calendar
+    plasma/plasmoids/org.morganos.tasks
+    DESTINATION "${CMAKE_INSTALL_DATADIR}/plasma/plasmoids"
+)
+
+install(FILES wallpaper/morganos-glass.svg
+    DESTINATION "${CMAKE_INSTALL_DATADIR}/wallpapers/MorganOSGlass/contents/images"
+    RENAME "1920x1080.svg"
+)
+
+install(FILES
+    konsole/MorganOSGlass.profile
+    konsole/MorganOSGlass.colorscheme
+    DESTINATION "${CMAKE_INSTALL_DATADIR}/konsole"
 )
 
 install(FILES

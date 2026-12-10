@@ -6,14 +6,14 @@
 - [x] Base OS configuration (`base/`) and build/VM test scripts (`scripts/`)
 - [x] First bootable ISO build (`morganos-2026.12.10-x86_64.iso`) & VirtualBox boot verification (Plasma, NetworkManager, Dolphin verified)
 
-## Phase 2 — Desktop Experience *(In Progress)*
+## Phase 2 — Desktop Experience *(Completed — Pending Visual Verification)*
 - [x] Liquid Glass design tokens (QML theme module, 3 performance modes: Full / Reduced / Performance)
 - [x] KWin blur, rounded corners, and shadow configuration
 - [x] Custom Windows 11-inspired Taskbar, Start Menu, Control Center, Notification Center, Lock Screen, and Window Switcher (QML)
 - [x] SDDM Liquid Glass login theme (`morganos-glass`) and ISO staging integration
-- [ ] Native Plasma 6 containment/applet integration & Desktop Widget System
+- [x] Native Plasma 6 Look-and-Feel (`org.morganos.liquidglass`), floating centered panel, custom wallpaper, Calendar & Tasks widgets, and Liquid Glass Konsole terminal profile
 
-## Phase 3 — System Utilities
+## Phase 3 — System Utilities *(Next)*
 - [ ] Custom Settings application (wrapping KDE KCMs + MorganOS settings)
 - [ ] Customized Dolphin File Manager integration & package MIME handlers
 - [ ] **System Monitor & Diagnostics** (`systemd-journald` viewer, severity filtering, export `.txt`/`.log`, Developer Mode toggle)

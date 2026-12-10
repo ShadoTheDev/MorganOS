@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "MorganOS Project"
+            }
+        ],
+        "Category": "Date and Time",
+        "Description": "Liquid Glass interactive calendar desktop widget",
+        "Icon": "office-calendar",
+        "Id": "org.morganos.calendar",
+        "License": "GPL-3.0-or-later",
+        "Name": "MorganOS Calendar",
+        "Version": "0.2.2"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

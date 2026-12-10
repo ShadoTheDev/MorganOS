@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "MorganOS Project"
+            }
+        ],
+        "Category": "Global Themes (Look and Feel)",
+        "Description": "Original Windows 11-inspired Liquid Glass desktop layout for MorganOS",
+        "Id": "org.morganos.liquidglass",
+        "License": "GPL-3.0-or-later",
+        "Name": "MorganOS Liquid Glass",
+        "Version": "0.2.2"
+    }
+}

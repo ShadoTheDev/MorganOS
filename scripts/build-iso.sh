@@ -41,6 +41,14 @@ install -d \
     "${AIROOTFS}/usr/share/morganos/shell" \
     "${AIROOTFS}/usr/share/applications" \
     "${AIROOTFS}/usr/share/sddm/themes/morganos-glass" \
+    "${AIROOTFS}/usr/share/plasma/look-and-feel/org.morganos.liquidglass/contents/layouts" \
+    "${AIROOTFS}/usr/share/plasma/plasmoids/org.morganos.calendar/contents/ui" \
+    "${AIROOTFS}/usr/share/plasma/plasmoids/org.morganos.tasks/contents/ui" \
+    "${AIROOTFS}/usr/share/plasma/plasmoids/org.morganos.tasks/contents/config" \
+    "${AIROOTFS}/usr/share/wallpapers/MorganOSGlass/contents/images" \
+    "${AIROOTFS}/usr/share/konsole" \
+    "${AIROOTFS}/usr/share/morganos/control-center" \
+    "${AIROOTFS}/etc/xdg/autostart" \
     "${AIROOTFS}/home/morgan/Desktop"
 
 install -m 644 "${REPO_ROOT}/desktop/theme/MorganOS/LiquidGlass/"* \
@@ -53,6 +61,32 @@ install -m 755 "${REPO_ROOT}/desktop/shell/morganos-shell-preview.desktop" \
     "${AIROOTFS}/home/morgan/Desktop/"
 install -m 644 "${REPO_ROOT}/desktop/sddm/morganos-glass/"* \
     "${AIROOTFS}/usr/share/sddm/themes/morganos-glass/"
+
+# Plasma Look-and-Feel & Wallpaper
+cp -r "${REPO_ROOT}/desktop/plasma/look-and-feel/org.morganos.liquidglass/." \
+    "${AIROOTFS}/usr/share/plasma/look-and-feel/org.morganos.liquidglass/"
+install -m 644 "${REPO_ROOT}/desktop/wallpaper/morganos-glass.svg" \
+    "${AIROOTFS}/usr/share/wallpapers/MorganOSGlass/contents/images/1920x1080.svg"
+
+# Custom Plasma Widgets (Calendar & Tasks)
+cp -r "${REPO_ROOT}/desktop/plasma/plasmoids/org.morganos.calendar/." \
+    "${AIROOTFS}/usr/share/plasma/plasmoids/org.morganos.calendar/"
+cp -r "${REPO_ROOT}/desktop/plasma/plasmoids/org.morganos.tasks/." \
+    "${AIROOTFS}/usr/share/plasma/plasmoids/org.morganos.tasks/"
+
+# Liquid Glass Konsole Terminal Profile
+install -m 644 "${REPO_ROOT}/desktop/konsole/"* \
+    "${AIROOTFS}/usr/share/konsole/"
+
+# Customizable iOS-style Control Center & Corner Circle Trigger
+install -m 755 "${REPO_ROOT}/apps/control-center/control_center.py" \
+    "${AIROOTFS}/usr/share/morganos/control-center/"
+install -m 644 "${REPO_ROOT}/apps/control-center/ControlCenterOverlay.qml" \
+    "${AIROOTFS}/usr/share/morganos/control-center/"
+install -m 644 "${REPO_ROOT}/apps/control-center/morganos-control-center.desktop" \
+    "${AIROOTFS}/etc/xdg/autostart/"
+install -m 644 "${REPO_ROOT}/apps/control-center/morganos-control-center.desktop" \
+    "${AIROOTFS}/usr/share/applications/"
 
 echo "[MorganOS] Validating profile before build..."
 python3 "${SCRIPT_DIR}/validate-profile.py"

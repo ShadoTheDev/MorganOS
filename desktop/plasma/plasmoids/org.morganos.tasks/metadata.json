@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "MorganOS Project"
+            }
+        ],
+        "Category": "Utilities",
+        "Description": "Liquid Glass persistent tasks desktop widget",
+        "Icon": "view-task",
+        "Id": "org.morganos.tasks",
+        "License": "GPL-3.0-or-later",
+        "Name": "MorganOS Tasks",
+        "Version": "0.2.2"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

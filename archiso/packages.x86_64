@@ -84,4 +84,6 @@ noto-fonts-emoji
 # Development & Diagnostics Foundation
 python
 python-systemd
+python-pyqt6
+brightnessctl
 base-devel

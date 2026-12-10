@@ -2,6 +2,16 @@
 
 All notable changes to MorganOS will be documented in this file.
 
+## [0.2.2-dev] — 2026-12-10 (Phase 2C — Native Plasma Layout, Widgets & Liquid Glass Terminal)
+
+### Added
+- `desktop/plasma/look-and-feel/org.morganos.liquidglass/` with floating centered Windows 11-inspired Plasma 6 panel layout and `breeze-dark` `plasmarc` defaults.
+- `desktop/wallpaper/morganos-glass.svg` original Liquid Glass wallpaper.
+- `desktop/plasma/plasmoids/org.morganos.calendar/` interactive Liquid Glass Calendar widget.
+- `desktop/plasma/plasmoids/org.morganos.tasks/` persistent Liquid Glass Tasks widget (`KConfigXT`).
+- `desktop/konsole/MorganOSGlass.profile` and `MorganOSGlass.colorscheme` (blurred translucent Konsole terminal profile, set as default in `konsolerc`).
+- `apps/control-center/` (`control_center.py`, `ControlCenterOverlay.qml`, `morganos-control-center.desktop`) providing a floating top-right/top-left corner circle trigger and customizable iOS-style Control Center wired to `nmcli`, `bluetoothctl`, `wpctl`, and `brightnessctl`.
+
 ## [0.2.1-dev] — 2026-12-10 (Phase 2B — Shell Surfaces, SDDM Theme & ISO Integration)
 
 ### Added

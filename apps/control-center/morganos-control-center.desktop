@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=MorganOS Control Center
+Comment=Floating corner Liquid Glass Control Center trigger
+Exec=python3 /usr/share/morganos/control-center/control_center.py
+Icon=preferences-system
+Terminal=false
+X-KDE-autostart-phase=2

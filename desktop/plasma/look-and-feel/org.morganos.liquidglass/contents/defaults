@@ -1,0 +1,11 @@
+[kdeglobals][General]
+ColorScheme=BreezeDark
+
+[plasmarc][Theme]
+name=breeze-dark
+
+[Wallpaper]
+defaultWallpaperTheme=MorganOSGlass
+defaultFileSuffix=.svg
+defaultWidth=1920
+defaultHeight=1080

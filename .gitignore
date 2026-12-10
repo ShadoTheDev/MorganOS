@@ -3,6 +3,7 @@ build/
 out/
 work/
 archiso/airootfs/usr/
+archiso/airootfs/etc/xdg/autostart/
 archiso/airootfs/home/morgan/Desktop/
 *.iso
 *.img
