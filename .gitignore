@@ -1,0 +1,31 @@
+# Build artifacts & Archiso outputs
+build/
+out/
+work/
+*.iso
+*.img
+*.qcow2
+*.raw
+*.tar.zst
+*.sig
+
+# Logs & temporary diagnostics
+*.log
+logs/
+tmp/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# C++ / Qt / CMake
+cmake-build-*/
+.qtcreator/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,86 @@
+# Base Arch Linux & Boot
+base
+linux
+linux-firmware
+mkinitcpio
+mkinitcpio-archiso
+syslinux
+grub
+efibootmgr
+amd-ucode
+intel-ucode
+
+# Core System Utilities
+sudo
+vim
+nano
+git
+curl
+wget
+htop
+btop
+bash-completion
+zsh
+openssh
+arch-install-scripts
+dosfstools
+e2fsprogs
+btrfs-progs
+ntfs-3g
+gptfdisk
+parted
+
+# Networking & Security
+networkmanager
+network-manager-applet
+bluez
+bluez-utils
+ufw
+polkit
+polkit-kde-agent
+
+# Audio (PipeWire)
+pipewire
+pipewire-alsa
+pipewire-pulse
+pipewire-jack
+wireplumber
+
+# Graphics & Wayland
+mesa
+vulkan-icd-loader
+vulkan-radeon
+vulkan-intel
+wayland
+xorg-xwayland
+qt6-wayland
+
+# KDE Plasma 6 Desktop Foundation
+plasma-desktop
+plasma-nm
+plasma-pa
+plasma-systemmonitor
+kwin
+sddm
+sddm-kcm
+konsole
+dolphin
+kate
+ark
+spectacle
+kcalc
+kscreen
+powerdevil
+bluedevil
+breeze
+breeze-gtk
+xdg-desktop-portal
+xdg-desktop-portal-kde
+ttf-dejavu
+noto-fonts
+noto-fonts-emoji
+
+# Development & Diagnostics Foundation
+python
+python-systemd
+base-devel
