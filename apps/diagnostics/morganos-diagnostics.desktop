@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=System Monitor & Diagnostics
+Comment=Inspect systemd-journald logs, system health, and Developer Mode
+Exec=python3 /usr/share/morganos/diagnostics/diagnostics.py
+Icon=utilities-system-monitor
+Terminal=false
+Categories=System;Monitor;

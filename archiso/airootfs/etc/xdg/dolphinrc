@@ -1,0 +1,11 @@
+[General]
+RememberOpenedTabs=false
+ShowFullPath=true
+ShowStatusBar=FullWidth
+ShowZoomSlider=true
+
+[CompactMode]
+PreviewSize=48
+
+[IconsMode]
+PreviewSize=64

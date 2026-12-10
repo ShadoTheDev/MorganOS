@@ -48,6 +48,10 @@ install -d \
     "${AIROOTFS}/usr/share/wallpapers/MorganOSGlass/contents/images" \
     "${AIROOTFS}/usr/share/konsole" \
     "${AIROOTFS}/usr/share/morganos/control-center" \
+    "${AIROOTFS}/usr/share/morganos/diagnostics" \
+    "${AIROOTFS}/usr/share/morganos/settings" \
+    "${AIROOTFS}/usr/share/morganos/files" \
+    "${AIROOTFS}/usr/share/kio/servicemenus" \
     "${AIROOTFS}/etc/xdg/autostart" \
     "${AIROOTFS}/home/morgan/Desktop"
 
@@ -87,6 +91,28 @@ install -m 644 "${REPO_ROOT}/apps/control-center/morganos-control-center.desktop
     "${AIROOTFS}/etc/xdg/autostart/"
 install -m 644 "${REPO_ROOT}/apps/control-center/morganos-control-center.desktop" \
     "${AIROOTFS}/usr/share/applications/"
+
+# System Monitor & Diagnostics
+install -m 755 "${REPO_ROOT}/apps/diagnostics/diagnostics.py" \
+    "${AIROOTFS}/usr/share/morganos/diagnostics/"
+install -m 644 "${REPO_ROOT}/apps/diagnostics/DiagnosticsWindow.qml" \
+    "${AIROOTFS}/usr/share/morganos/diagnostics/"
+install -m 644 "${REPO_ROOT}/apps/diagnostics/morganos-diagnostics.desktop" \
+    "${AIROOTFS}/usr/share/applications/"
+
+# MorganOS Settings
+install -m 755 "${REPO_ROOT}/apps/settings/settings.py" \
+    "${AIROOTFS}/usr/share/morganos/settings/"
+install -m 644 "${REPO_ROOT}/apps/settings/SettingsWindow.qml" \
+    "${AIROOTFS}/usr/share/morganos/settings/"
+install -m 644 "${REPO_ROOT}/apps/settings/morganos-settings.desktop" \
+    "${AIROOTFS}/usr/share/applications/"
+
+# Dolphin Package Inspector Service Menu
+install -m 755 "${REPO_ROOT}/apps/files/inspect_package.py" \
+    "${AIROOTFS}/usr/share/morganos/files/"
+install -m 644 "${REPO_ROOT}/apps/files/morganos-installer-inspect.desktop" \
+    "${AIROOTFS}/usr/share/kio/servicemenus/"
 
 echo "[MorganOS] Validating profile before build..."
 python3 "${SCRIPT_DIR}/validate-profile.py"

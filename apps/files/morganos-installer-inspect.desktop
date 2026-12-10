@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Service
+MimeType=application/x-ms-dos-executable;application/x-msi;application/vnd.android.package-archive;application/vnd.debian.binary-package;application/x-rpm;application/x-iso9660-appimage;application/x-apple-diskimage;
+Actions=inspectPackage;
+
+[Desktop Action inspectPackage]
+Name=Inspect with MorganOS Package Router
+Icon=utilities-file-archiver
+Exec=konsole --hold -e python3 /usr/share/morganos/files/inspect_package.py %f

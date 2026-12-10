@@ -13,12 +13,12 @@
 - [x] SDDM Liquid Glass login theme (`morganos-glass`) and ISO staging integration
 - [x] Native Plasma 6 Look-and-Feel (`org.morganos.liquidglass`), floating centered panel, custom wallpaper, Calendar & Tasks widgets, and Liquid Glass Konsole terminal profile
 
-## Phase 3 — System Utilities *(Next)*
-- [ ] Custom Settings application (wrapping KDE KCMs + MorganOS settings)
-- [ ] Customized Dolphin File Manager integration & package MIME handlers
-- [ ] **System Monitor & Diagnostics** (`systemd-journald` viewer, severity filtering, export `.txt`/`.log`, Developer Mode toggle)
+## Phase 3 — System Utilities *(Completed — Pending Visual Verification)*
+- [x] Custom Settings application (wrapping KDE KCMs + MorganOS settings)
+- [x] Customized Dolphin File Manager integration & package MIME handlers
+- [x] **System Monitor & Diagnostics** (`systemd-journald` viewer, severity filtering, export `.txt`/`.log`, Developer Mode toggle)
 
-## Phase 4 — Application Management
+## Phase 4 — Application Management *(Next)*
 - [ ] Unified Application Launcher index (Linux, Windows, Android, macOS metadata)
 - [ ] File/installer detection router (`.exe`, `.msi`, `.apk`, `.deb`, `.rpm`, `.AppImage`, `.dmg`, `.app`)
 - [ ] Linux application integration (Pacman, Flatpak, AppImage, AUR warnings)

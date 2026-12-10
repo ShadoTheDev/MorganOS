@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=MorganOS Settings
+Comment=Configure Liquid Glass desktop, Control Center, and KDE system modules
+Exec=python3 /usr/share/morganos/settings/settings.py
+Icon=preferences-system
+Terminal=false
+Categories=Settings;System;

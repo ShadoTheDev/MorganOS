@@ -2,6 +2,17 @@
 
 All notable changes to MorganOS will be documented in this file.
 
+## [0.3.1-dev] — 2026-12-10 (Phase 3B — MorganOS Settings & Dolphin Integration)
+
+### Added
+- `apps/settings/` (`settings.py`, `SettingsWindow.qml`, `morganos-settings.desktop`) wrapping KDE `kcmshell6` modules alongside MorganOS Liquid Glass, Control Center corner, and Developer Mode settings.
+- `apps/files/` (`inspect_package.py`, `morganos-installer-inspect.desktop`) and `archiso/airootfs/etc/xdg/dolphinrc` for Dolphin defaults and safe package/installer inspection without execution.
+
+## [0.3.0-dev] — 2026-12-10 (Phase 3A — System Monitor & Diagnostics)
+
+### Added
+- `apps/diagnostics/` (`diagnostics.py`, `DiagnosticsWindow.qml`, `morganos-diagnostics.desktop`) providing a Liquid Glass `systemd-journald` log viewer, severity/category/text filtering, system health overview, `.txt`/`.log` export, clipboard summary, and persistent Developer Mode toggle.
+
 ## [0.2.2-dev] — 2026-12-10 (Phase 2C — Native Plasma Layout, Widgets & Liquid Glass Terminal)
 
 ### Added
