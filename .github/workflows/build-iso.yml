@@ -1,0 +1,39 @@
+name: Build MorganOS ISO
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-iso:
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:latest
+      options: --privileged
+
+    steps:
+      - name: Install build dependencies
+        run: |
+          pacman-key --init
+          pacman-key --populate archlinux
+          pacman -Syu --noconfirm --needed archiso python git
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Archiso profile
+        run: python3 ./scripts/validate-profile.py
+
+      - name: Build MorganOS ISO
+        run: |
+          chmod +x ./scripts/build-iso.sh
+          ./scripts/build-iso.sh
+          rm -rf ./work
+
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: morganos-iso-x86_64
+          path: out/*.iso
+          retention-days: 14

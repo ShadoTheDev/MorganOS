@@ -2,6 +2,8 @@
 build/
 out/
 work/
+archiso/airootfs/usr/
+archiso/airootfs/home/morgan/Desktop/
 *.iso
 *.img
 *.qcow2

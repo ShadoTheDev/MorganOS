@@ -2,6 +2,15 @@
 
 All notable changes to MorganOS will be documented in this file.
 
+## [0.2.1-dev] — 2026-12-10 (Phase 2B — Shell Surfaces, SDDM Theme & ISO Integration)
+
+### Added
+- `ControlCenter.qml`, `NotificationCenter.qml`, `LockScreen.qml`, and `WindowSwitcher.qml` under `desktop/shell/`, wired into `ShellPreview.qml`.
+- `desktop/sddm/morganos-glass/` SDDM Qt 6 Liquid Glass login theme and `10-morganos.conf` theme selection.
+- `plasmashellrc` floating panel default and `morganos-shell-preview.desktop` desktop shortcut.
+- `scripts/build-iso.sh` now automatically cleans `work/` (use `--no-clean` to skip) and stages `desktop/` Liquid Glass components into `archiso/airootfs/`.
+- Added `qt6-declarative` to `archiso/packages.x86_64` for `qml6`.
+
 ## [0.2.0-dev] — 2026-12-10 (Phase 2A — Liquid Glass Foundation)
 
 ### Added

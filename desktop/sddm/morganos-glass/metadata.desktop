@@ -1,0 +1,10 @@
+[SddmGreeterTheme]
+Name=MorganOS Liquid Glass
+Description=Liquid Glass SDDM Login Theme for MorganOS
+Author=MorganOS Project
+License=GPL-3.0-or-later
+Type=sddm-theme
+Version=0.2.0
+MainScript=Main.qml
+ConfigFile=theme.conf
+QtVersion=6

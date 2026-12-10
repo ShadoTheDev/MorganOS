@@ -19,6 +19,10 @@ sudo ./scripts/build-iso.sh
 
 The output ISO will be placed in `out/`.
 
+## Cloud CI Builds (GitHub Actions)
+
+Every push to `main` (or manual trigger in the **Actions** tab) runs [.github/workflows/build-iso.yml](.github/workflows/build-iso.yml) inside a privileged `archlinux:latest` container and uploads `morganos-iso-x86_64` as a downloadable artifact.
+
 ## Testing in QEMU (on Arch Linux)
 
 ```bash

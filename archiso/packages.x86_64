@@ -54,6 +54,7 @@ vulkan-intel
 wayland
 xorg-xwayland
 qt6-wayland
+qt6-declarative
 
 # KDE Plasma 6 Desktop Foundation
 plasma-desktop

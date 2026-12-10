@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=MorganOS Liquid Glass Preview
+Comment=Interactive preview of MorganOS Liquid Glass shell components
+Exec=qml6 -I /usr/lib/qt6/qml /usr/share/morganos/shell/ShellPreview.qml
+Icon=preferences-desktop-theme
+Terminal=false
+Categories=System;Utility;
