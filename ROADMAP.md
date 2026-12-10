@@ -1,12 +1,12 @@
 # MorganOS Development Roadmap
 
-## Phase 1 — Foundation *(In Progress)*
+## Phase 1 — Foundation *(Completed)*
 - [x] Repository structure and core documentation
 - [x] Archiso `releng`-derived profile (`archiso/`) with KDE Plasma 6, KWin Wayland, SDDM, NetworkManager, PipeWire, systemd-journald
 - [x] Base OS configuration (`base/`) and build/VM test scripts (`scripts/`)
-- [ ] First bootable ISO build & QEMU/KVM boot verification (requires Arch Linux build environment)
+- [x] First bootable ISO build (`morganos-2026.12.10-x86_64.iso`) & VirtualBox boot verification (Plasma, NetworkManager, Dolphin verified)
 
-## Phase 2 — Desktop Experience
+## Phase 2 — Desktop Experience *(In Progress)*
 - [ ] Liquid Glass design tokens (QML theme module, 3 performance modes: Full / Reduced / Performance)
 - [ ] KWin blur, rounded corners, and shadow configuration
 - [ ] Custom Windows 11-inspired Taskbar & System Tray

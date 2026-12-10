@@ -1,0 +1,21 @@
+# Deployed into /etc/xdg/kwinrc for MorganOS Liquid Glass defaults
+[Compositing]
+Backend=OpenGL
+GLCore=true
+LatencyPolicy=Medium
+WindowsBlockCompositing=false
+
+[Effect-blur]
+BlurStrength=10
+NoiseStrength=3
+
+[Plugins]
+blurEnabled=true
+contrastEnabled=true
+slideEnabled=true
+kwin4_effect_scaleEnabled=true
+
+[Windows]
+Placement=Centered
+ElectricBorderMaximize=true
+ElectricBorderTiling=true
