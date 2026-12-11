@@ -2,6 +2,27 @@
 
 All notable changes to MorganOS will be documented in this file.
 
+## [0.6.0-dev] — 2026-12-11 (Phase 6 — Android Compatibility)
+
+### Added
+- `compat/android/` (`android_manager.py`, `AndroidManagerWindow.qml`, `morganos-android-manager.desktop`) for Waydroid container/binderfs checks, Google-free vs. optional GAPPS initialization, `.apk` installation, individual app launching, shared folder access, and Unified Launcher syncing.
+- Updated `compat/router/installer_router.py` and `scripts/build-iso.sh` for `.apk` routing and Phase 6 staging.
+
+## [0.5.0-dev] — 2026-12-11 (Phase 5 — Windows Compatibility)
+
+### Added
+- `compat/windows/` (`windows_manager.py`, `WindowsManagerWindow.qml`, `morganos-windows-manager.desktop`) for Wine prefix lifecycle, runner detection (`wine`, `umu-run`, Proton), `.exe`/`.msi` launching with log capture, `winetricks`, shortcut registration into `compat-apps.json`, and optional `virt-manager` KVM/QEMU hook.
+- Updated `compat/router/installer_router.py` to hand off `.exe` and `.msi` files to Windows Application Manager.
+- Added `wine`, `winetricks`, `wine-mono`, `wine-gecko`, and `lib32-*` Vulkan/Mesa packages to `archiso/packages.x86_64`.
+
+## [0.4.0-dev] — 2026-12-11 (Phase 4 — Unified Application Management)
+
+### Added
+- `compat/launcher/app_index.py` indexing `.desktop`, Flatpak, AppImage, and `~/.local/share/morganos/compat-apps.json` entries.
+- `compat/router/` (`installer_router.py`, `InstallerDialog.qml`) for explicit-consent routing of `.exe`, `.msi`, `.apk`, `.deb`, `.rpm`, `.AppImage`, `.dmg`, and `.app` files.
+- `apps/app-manager/` (`app_manager.py`, `AppManagerWindow.qml`, `morganos-app-manager.desktop`) for unified app launching and Polkit-authenticated Pacman installs.
+- Added `flatpak` to `archiso/packages.x86_64` and wired Phase 4 into Dolphin KIO service menus and `scripts/build-iso.sh`.
+
 ## [0.3.1-dev] — 2026-12-10 (Phase 3B — MorganOS Settings & Dolphin Integration)
 
 ### Added

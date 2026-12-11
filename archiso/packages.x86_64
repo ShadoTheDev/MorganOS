@@ -86,4 +86,15 @@ python
 python-systemd
 python-pyqt6
 brightnessctl
+flatpak
 base-devel
+
+# Windows Compatibility (Phase 5)
+wine
+winetricks
+wine-mono
+wine-gecko
+lib32-mesa
+lib32-vulkan-icd-loader
+lib32-vulkan-radeon
+lib32-vulkan-intel

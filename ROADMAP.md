@@ -18,22 +18,20 @@
 - [x] Customized Dolphin File Manager integration & package MIME handlers
 - [x] **System Monitor & Diagnostics** (`systemd-journald` viewer, severity filtering, export `.txt`/`.log`, Developer Mode toggle)
 
-## Phase 4 — Application Management *(Next)*
-- [ ] Unified Application Launcher index (Linux, Windows, Android, macOS metadata)
-- [ ] File/installer detection router (`.exe`, `.msi`, `.apk`, `.deb`, `.rpm`, `.AppImage`, `.dmg`, `.app`)
-- [ ] Linux application integration (Pacman, Flatpak, AppImage, AUR warnings)
+## Phase 4 — Application Management *(Completed — Pending Runtime Verification)*
+- [x] Unified Application Launcher index (Linux, Windows, Android, macOS metadata)
+- [x] File/installer detection router (`.exe`, `.msi`, `.apk`, `.deb`, `.rpm`, `.AppImage`, `.dmg`, `.app`)
+- [x] Linux application integration (Pacman, Flatpak, AppImage, Polkit-authenticated installs)
 
-## Phase 5 — Windows Compatibility
-- [ ] Wine, Proton, `umu-launcher`, Winetricks, DXVK, VKD3D-Proton integration
-- [ ] Windows Application Manager (prefix management, runtime deps, shortcuts, diagnostics)
-- [ ] Optional KVM/QEMU Windows VM integration (user-supplied media only)
+## Phase 5 — Windows Compatibility *(Completed — Pending Runtime Verification)*
+- [x] Wine, Winetricks, Proton/`umu-launcher` runner detection, and 32-bit Vulkan/Mesa libraries
+- [x] Windows Application Manager (prefix management, `.exe`/`.msi` execution, shortcut registration, removal, and optional KVM/QEMU hook)
 
-## Phase 6 — Android Compatibility
-- [ ] Waydroid integration, `binderfs` kernel configuration, `.apk` installer workflow
-- [ ] Android Settings panel (Google-free default + optional Google services setup)
-- [ ] Desktop window, clipboard, and file-sharing integration
+## Phase 6 — Android Compatibility *(Completed — Pending Runtime Verification)*
+- [x] Waydroid integration, `binderfs` & container status checks, Google-free (VANILLA) default & optional GAPPS setup
+- [x] APK installation, individual app launching, shared folder access, and Unified Launcher sync
 
-## Phase 7 — macOS Compatibility *(Experimental)*
+## Phase 7 — macOS Compatibility *(Experimental — Next)*
 - [ ] Darling integration, `.app` bundle inspector, launcher registration
 - [ ] Experimental macOS compatibility settings (disabled by default)
 - [ ] Graceful failure reporting & legal/technical boundary enforcement

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=MorganOS Application Manager
+Comment=Unified launcher and package manager across Linux, Windows, Android, and macOS
+Exec=python3 /usr/share/morganos/app-manager/app_manager.py
+Icon=system-software-install
+Terminal=false
+Categories=System;PackageManager;

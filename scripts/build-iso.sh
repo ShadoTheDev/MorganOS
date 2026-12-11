@@ -51,6 +51,11 @@ install -d \
     "${AIROOTFS}/usr/share/morganos/diagnostics" \
     "${AIROOTFS}/usr/share/morganos/settings" \
     "${AIROOTFS}/usr/share/morganos/files" \
+    "${AIROOTFS}/usr/share/morganos/app-manager" \
+    "${AIROOTFS}/usr/share/morganos/compat/launcher" \
+    "${AIROOTFS}/usr/share/morganos/compat/router" \
+    "${AIROOTFS}/usr/share/morganos/compat/windows" \
+    "${AIROOTFS}/usr/share/morganos/compat/android" \
     "${AIROOTFS}/usr/share/kio/servicemenus" \
     "${AIROOTFS}/etc/xdg/autostart" \
     "${AIROOTFS}/home/morgan/Desktop"
@@ -113,6 +118,36 @@ install -m 755 "${REPO_ROOT}/apps/files/inspect_package.py" \
     "${AIROOTFS}/usr/share/morganos/files/"
 install -m 644 "${REPO_ROOT}/apps/files/morganos-installer-inspect.desktop" \
     "${AIROOTFS}/usr/share/kio/servicemenus/"
+
+# Unified Application Manager & Installer Router (Phase 4)
+install -m 755 "${REPO_ROOT}/apps/app-manager/app_manager.py" \
+    "${AIROOTFS}/usr/share/morganos/app-manager/"
+install -m 644 "${REPO_ROOT}/apps/app-manager/AppManagerWindow.qml" \
+    "${AIROOTFS}/usr/share/morganos/app-manager/"
+install -m 644 "${REPO_ROOT}/apps/app-manager/morganos-app-manager.desktop" \
+    "${AIROOTFS}/usr/share/applications/"
+install -m 755 "${REPO_ROOT}/compat/launcher/app_index.py" \
+    "${AIROOTFS}/usr/share/morganos/compat/launcher/"
+install -m 755 "${REPO_ROOT}/compat/router/installer_router.py" \
+    "${AIROOTFS}/usr/share/morganos/compat/router/"
+install -m 644 "${REPO_ROOT}/compat/router/InstallerDialog.qml" \
+    "${AIROOTFS}/usr/share/morganos/compat/router/"
+
+# Windows Application Manager (Phase 5)
+install -m 755 "${REPO_ROOT}/compat/windows/windows_manager.py" \
+    "${AIROOTFS}/usr/share/morganos/compat/windows/"
+install -m 644 "${REPO_ROOT}/compat/windows/WindowsManagerWindow.qml" \
+    "${AIROOTFS}/usr/share/morganos/compat/windows/"
+install -m 644 "${REPO_ROOT}/compat/windows/morganos-windows-manager.desktop" \
+    "${AIROOTFS}/usr/share/applications/"
+
+# Android Compatibility Manager (Phase 6)
+install -m 755 "${REPO_ROOT}/compat/android/android_manager.py" \
+    "${AIROOTFS}/usr/share/morganos/compat/android/"
+install -m 644 "${REPO_ROOT}/compat/android/AndroidManagerWindow.qml" \
+    "${AIROOTFS}/usr/share/morganos/compat/android/"
+install -m 644 "${REPO_ROOT}/compat/android/morganos-android-manager.desktop" \
+    "${AIROOTFS}/usr/share/applications/"
 
 echo "[MorganOS] Validating profile before build..."
 python3 "${SCRIPT_DIR}/validate-profile.py"

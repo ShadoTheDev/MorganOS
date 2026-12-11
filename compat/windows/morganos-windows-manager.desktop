@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Windows Application Manager
+Comment=Manage Wine prefixes, Proton runners, DXVK, and Windows applications
+Exec=python3 /usr/share/morganos/compat/windows/windows_manager.py
+Icon=wine
+Terminal=false
+Categories=System;Utility;

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Android Compatibility Manager
+Comment=Manage Waydroid Android container, Google-free/GAPPS setup, and APK apps
+Exec=python3 /usr/share/morganos/compat/android/android_manager.py
+Icon=android-sdk
+Terminal=false
+Categories=System;Utility;
