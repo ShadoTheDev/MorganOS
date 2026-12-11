@@ -34,8 +34,10 @@ taskManager.currentConfigGroup = ["General"];
 taskManager.writeConfig("launchers", [
     "applications:org.kde.dolphin.desktop",
     "applications:org.kde.konsole.desktop",
-    "applications:systemsettings.desktop",
-    "applications:morganos-shell-preview.desktop"
+    "applications:morganos-app-manager.desktop",
+    "applications:morganos-diagnostics.desktop",
+    "applications:morganos-settings.desktop",
+    "applications:morganos-system-update.desktop"
 ]);
 
 panel.addWidget("org.kde.plasma.panelspacer");

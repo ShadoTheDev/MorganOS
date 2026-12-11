@@ -7,5 +7,6 @@ menuFont=Noto Sans,10,-1,5,400,0,0,0,0,0
 toolBarFont=Noto Sans,10,-1,5,400,0,0,0,0,0
 
 [KDE]
+LookAndFeelPackage=org.morganos.liquidglass
 AnimationDurationFactor=1
 SingleClick=false

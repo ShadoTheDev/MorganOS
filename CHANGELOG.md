@@ -2,6 +2,29 @@
 
 All notable changes to MorganOS will be documented in this file.
 
+## [0.9.0-dev] — 2026-12-11 (Phase 9 — Final Integration)
+
+### Added
+- `desktop/plasma/apply-theme.sh` & `morganos-apply-theme.desktop` autostart to apply `org.morganos.liquidglass` on first login.
+- One-click **Save Bug Report** (`generateBugReport()`) in `apps/diagnostics/` saving `~/Desktop/morganos-report-*.txt` + Desktop shortcut for `System Monitor & Diagnostics`.
+- `tests/test_morganos.py` unit test suite wired into `.github/workflows/build-iso.yml`.
+
+### Changed
+- Moved `LookAndFeelPackage=org.morganos.liquidglass` into `archiso/airootfs/etc/xdg/kdeglobals`.
+- Updated `org.kde.plasma.desktop-layout.js` taskbar launchers to pin MorganOS apps and removed the `MorganOS Liquid Glass Preview` desktop shortcut.
+
+## [0.8.0-dev] — 2026-12-11 (Phase 8 — Signed Update Infrastructure)
+
+### Added
+- `apps/updater/` (`system_update.py`, `SystemUpdateWindow.qml`, `morganos-system-update.desktop`) implementing signed GitHub Release metadata checks, SHA-256 & GPG verification, Polkit-authenticated `pacman -U` deployment, update history, postpone support, and `systemd-journald` logging.
+- Staged `apps/updater/` into `scripts/build-iso.sh`.
+
+## [0.7.0-dev] — 2026-12-11 (Phase 7 — Experimental macOS Compatibility)
+
+### Added
+- `compat/macos/` (`macos_manager.py`, `MacOSManagerWindow.qml`, `morganos-macos-manager.desktop`) providing `.app` bundle `Info.plist` inspection, Darling execution (disabled by default behind Experimental toggle), and Unified Launcher registration.
+- Updated `compat/router/installer_router.py` and `scripts/build-iso.sh` for `.dmg`/`.app` routing and Phase 7 staging.
+
 ## [0.6.0-dev] — 2026-12-11 (Phase 6 — Android Compatibility)
 
 ### Added

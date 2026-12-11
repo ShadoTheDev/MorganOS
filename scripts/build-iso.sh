@@ -52,10 +52,12 @@ install -d \
     "${AIROOTFS}/usr/share/morganos/settings" \
     "${AIROOTFS}/usr/share/morganos/files" \
     "${AIROOTFS}/usr/share/morganos/app-manager" \
+    "${AIROOTFS}/usr/share/morganos/updater" \
     "${AIROOTFS}/usr/share/morganos/compat/launcher" \
     "${AIROOTFS}/usr/share/morganos/compat/router" \
     "${AIROOTFS}/usr/share/morganos/compat/windows" \
     "${AIROOTFS}/usr/share/morganos/compat/android" \
+    "${AIROOTFS}/usr/share/morganos/compat/macos" \
     "${AIROOTFS}/usr/share/kio/servicemenus" \
     "${AIROOTFS}/etc/xdg/autostart" \
     "${AIROOTFS}/home/morgan/Desktop"
@@ -66,14 +68,16 @@ install -m 644 "${REPO_ROOT}/desktop/shell/"*.qml \
     "${AIROOTFS}/usr/share/morganos/shell/"
 install -m 644 "${REPO_ROOT}/desktop/shell/morganos-shell-preview.desktop" \
     "${AIROOTFS}/usr/share/applications/"
-install -m 755 "${REPO_ROOT}/desktop/shell/morganos-shell-preview.desktop" \
-    "${AIROOTFS}/home/morgan/Desktop/"
 install -m 644 "${REPO_ROOT}/desktop/sddm/morganos-glass/"* \
     "${AIROOTFS}/usr/share/sddm/themes/morganos-glass/"
 
-# Plasma Look-and-Feel & Wallpaper
+# Plasma Look-and-Feel, First-Login Applier & Wallpaper
 cp -r "${REPO_ROOT}/desktop/plasma/look-and-feel/org.morganos.liquidglass/." \
     "${AIROOTFS}/usr/share/plasma/look-and-feel/org.morganos.liquidglass/"
+install -m 755 "${REPO_ROOT}/desktop/plasma/apply-theme.sh" \
+    "${AIROOTFS}/usr/share/morganos/apply-theme.sh"
+install -m 644 "${REPO_ROOT}/desktop/plasma/morganos-apply-theme.desktop" \
+    "${AIROOTFS}/etc/xdg/autostart/"
 install -m 644 "${REPO_ROOT}/desktop/wallpaper/morganos-glass.svg" \
     "${AIROOTFS}/usr/share/wallpapers/MorganOSGlass/contents/images/1920x1080.svg"
 
@@ -104,6 +108,8 @@ install -m 644 "${REPO_ROOT}/apps/diagnostics/DiagnosticsWindow.qml" \
     "${AIROOTFS}/usr/share/morganos/diagnostics/"
 install -m 644 "${REPO_ROOT}/apps/diagnostics/morganos-diagnostics.desktop" \
     "${AIROOTFS}/usr/share/applications/"
+install -m 755 "${REPO_ROOT}/apps/diagnostics/morganos-diagnostics.desktop" \
+    "${AIROOTFS}/home/morgan/Desktop/"
 
 # MorganOS Settings
 install -m 755 "${REPO_ROOT}/apps/settings/settings.py" \
@@ -147,6 +153,22 @@ install -m 755 "${REPO_ROOT}/compat/android/android_manager.py" \
 install -m 644 "${REPO_ROOT}/compat/android/AndroidManagerWindow.qml" \
     "${AIROOTFS}/usr/share/morganos/compat/android/"
 install -m 644 "${REPO_ROOT}/compat/android/morganos-android-manager.desktop" \
+    "${AIROOTFS}/usr/share/applications/"
+
+# macOS Compatibility Manager (Phase 7 — Experimental, disabled by default)
+install -m 755 "${REPO_ROOT}/compat/macos/macos_manager.py" \
+    "${AIROOTFS}/usr/share/morganos/compat/macos/"
+install -m 644 "${REPO_ROOT}/compat/macos/MacOSManagerWindow.qml" \
+    "${AIROOTFS}/usr/share/morganos/compat/macos/"
+install -m 644 "${REPO_ROOT}/compat/macos/morganos-macos-manager.desktop" \
+    "${AIROOTFS}/usr/share/applications/"
+
+# System Update (Phase 8)
+install -m 755 "${REPO_ROOT}/apps/updater/system_update.py" \
+    "${AIROOTFS}/usr/share/morganos/updater/"
+install -m 644 "${REPO_ROOT}/apps/updater/SystemUpdateWindow.qml" \
+    "${AIROOTFS}/usr/share/morganos/updater/"
+install -m 644 "${REPO_ROOT}/apps/updater/morganos-system-update.desktop" \
     "${AIROOTFS}/usr/share/applications/"
 
 echo "[MorganOS] Validating profile before build..."

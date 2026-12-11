@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=macOS Compatibility (Experimental)
+Comment=Inspect .app bundles and manage experimental Darling compatibility
+Exec=python3 /usr/share/morganos/compat/macos/macos_manager.py
+Icon=preferences-system
+Terminal=false
+Categories=System;Utility;

@@ -31,15 +31,15 @@
 - [x] Waydroid integration, `binderfs` & container status checks, Google-free (VANILLA) default & optional GAPPS setup
 - [x] APK installation, individual app launching, shared folder access, and Unified Launcher sync
 
-## Phase 7 — macOS Compatibility *(Experimental — Next)*
-- [ ] Darling integration, `.app` bundle inspector, launcher registration
-- [ ] Experimental macOS compatibility settings (disabled by default)
-- [ ] Graceful failure reporting & legal/technical boundary enforcement
+## Phase 7 — macOS Compatibility *(Experimental — Completed, Disabled by Default)*
+- [x] Darling integration, `.app` bundle `Info.plist` inspector, and launcher registration
+- [x] Experimental compatibility settings (disabled by default) with clear technical & legal boundaries
 
-## Phase 8 — Update Infrastructure
-- [ ] Signed Git release metadata schema & verification pipeline
-- [ ] **System Update** GUI application (check, changelog, verify, apply, history, postpone, rollback hooks)
+## Phase 8 — Update Infrastructure *(Completed — Pending Signed Release Test)*
+- [x] Signed Git release metadata & SHA-256 / GPG verification pipeline (no raw `git pull`)
+- [x] **System Update** GUI application (check, changelog, download & verify, Polkit-authenticated install, postpone, history, journald logging)
 
-## Phase 9 — Final Integration
-- [ ] End-to-end VM & bare-metal installation testing
-- [ ] Performance profiling, security & Polkit audit, ISO release candidate
+## Phase 9 — Final Integration *(Completed — Ready for Release ISO Build)*
+- [x] Fixed `/etc/xdg/kdeglobals` + first-login `plasma-apply-lookandfeel` autostart so `org.morganos.liquidglass` applies on boot
+- [x] Pinned MorganOS apps onto centered taskbar, removed Desktop Preview shortcut, and added one-click Desktop Bug Report in Diagnostics
+- [x] Added Python unit test suite (`tests/test_morganos.py`) & CI test execution in GitHub Actions

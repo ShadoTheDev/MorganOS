@@ -231,6 +231,52 @@ class DiagnosticsBridge(QObject):
         QGuiApplication.clipboard().setText("\n".join(summary))
         self.statusMessage.emit("Diagnostic summary copied to clipboard.")
 
+    @pyqtSlot()
+    def generateBugReport(self) -> None:
+        desktop_dir = Path.home() / "Desktop"
+        desktop_dir.mkdir(parents=True, exist_ok=True)
+        stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+        report_file = desktop_dir / f"morganos-report-{stamp}.txt"
+
+        sections: list[str] = [
+            f"=== MorganOS Bug Report ({datetime.now().isoformat(timespec='seconds')}) ===",
+            f"Health: {json.dumps(self._health)}",
+            "",
+        ]
+
+        commands = [
+            ("Failed Systemd Units", ["systemctl", "--failed", "--no-pager"]),
+            ("Boot Warnings & Errors (journalctl -b -p warning..emerg)", ["journalctl", "-b", "-p", "warning..emerg", "-n", "120", "--no-pager"]),
+            ("User Plasma / KWin Logs", ["journalctl", "--user", "-b", "-n", "100", "--no-pager"]),
+        ]
+        for title, cmd in commands:
+            sections.append(f"--- {title} ---")
+            if shutil.which(cmd[0]):
+                try:
+                    res = subprocess.run(cmd, capture_output=True, text=True, timeout=5)
+                    sections.append((res.stdout or res.stderr).strip() or "(none)")
+                except (OSError, subprocess.TimeoutExpired) as exc:
+                    sections.append(f"Error running {cmd[0]}: {exc}")
+            else:
+                sections.append(f"({cmd[0]} not available)")
+            sections.append("")
+
+        morgan_logs = Path.home() / ".local" / "share" / "morganos" / "logs"
+        if morgan_logs.is_dir():
+            sections.append("--- MorganOS App Logs ---")
+            for lf in sorted(morgan_logs.glob("*.log"))[-5:]:
+                sections.append(f"[{lf.name}]")
+                try:
+                    sections.append("\n".join(lf.read_text(encoding="utf-8", errors="replace").splitlines()[-40:]))
+                except OSError:
+                    pass
+            sections.append("")
+
+        content = "\n".join(sections)
+        report_file.write_text(content, encoding="utf-8")
+        QGuiApplication.clipboard().setText(content[:12000])
+        self.statusMessage.emit(f"Saved bug report to {report_file} (and copied to clipboard).")
+
 
 def main() -> int:
     app = QGuiApplication(sys.argv)

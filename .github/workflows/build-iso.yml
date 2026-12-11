@@ -17,13 +17,15 @@ jobs:
         run: |
           pacman-key --init
           pacman-key --populate archlinux
-          pacman -Syu --noconfirm --needed archiso python git
+          pacman -Syu --noconfirm --needed archiso python python-pyqt6 git
 
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Validate Archiso profile
-        run: python3 ./scripts/validate-profile.py
+      - name: Run MorganOS unit tests & profile validator
+        run: |
+          python3 -m unittest discover -s tests -v
+          python3 ./scripts/validate-profile.py
 
       - name: Build MorganOS ISO
         run: |

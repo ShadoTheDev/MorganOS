@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=System Update
+Comment=Check, verify, and apply signed MorganOS releases
+Exec=python3 /usr/share/morganos/updater/system_update.py
+Icon=system-software-update
+Terminal=false
+Categories=System;Settings;

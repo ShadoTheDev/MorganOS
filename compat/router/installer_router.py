@@ -143,7 +143,14 @@ class RouterBridge(QObject):
             return
 
         if ext in (".dmg", ".app"):
-            self.statusMessage.emit("macOS Compatibility Manager (Phase 7) is experimental and disabled by default.")
+            mac_mgr = Path("/usr/share/morganos/compat/macos/macos_manager.py")
+            if not mac_mgr.is_file():
+                mac_mgr = Path(__file__).resolve().parents[1] / "macos" / "macos_manager.py"
+            if mac_mgr.is_file():
+                subprocess.Popen([sys.executable, str(mac_mgr), str(self._target)])
+                self.statusMessage.emit("Handed off to Experimental macOS Compatibility Manager (disabled by default).")
+            else:
+                self.statusMessage.emit("macOS Compatibility Manager is not installed.")
             return
 
         self.statusMessage.emit(f"No automated installer action available for {ext or 'this file'}.")

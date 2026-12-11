@@ -238,6 +238,12 @@ Window {
                         Text { id: cpLbl; anchors.centerIn: parent; text: "Copy Summary"; color: Theme.textPrimary; font.pixelSize: 11 }
                         MouseArea { anchors.fill: parent; onClicked: diagBridge.copySummary() }
                     }
+
+                    Rectangle {
+                        implicitWidth: bugLbl.implicitWidth + 20; height: 32; radius: Theme.radiusSmall; color: Theme.accentColor
+                        Text { id: bugLbl; anchors.centerIn: parent; text: "Save Bug Report"; color: "#FFFFFF"; font.pixelSize: 11; font.weight: Font.DemiBold }
+                        MouseArea { anchors.fill: parent; onClicked: diagBridge.generateBugReport() }
+                    }
                 }
             }
         }
