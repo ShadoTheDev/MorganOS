@@ -42,6 +42,7 @@ install -d \
     "${AIROOTFS}/usr/share/applications" \
     "${AIROOTFS}/usr/share/sddm/themes/morganos-glass" \
     "${AIROOTFS}/usr/share/plasma/look-and-feel/org.morganos.liquidglass/contents/layouts" \
+    "${AIROOTFS}/usr/share/plasma/desktoptheme/morganos-glass" \
     "${AIROOTFS}/usr/share/plasma/plasmoids/org.morganos.calendar/contents/ui" \
     "${AIROOTFS}/usr/share/plasma/plasmoids/org.morganos.tasks/contents/ui" \
     "${AIROOTFS}/usr/share/plasma/plasmoids/org.morganos.tasks/contents/config" \
@@ -71,9 +72,11 @@ install -m 644 "${REPO_ROOT}/desktop/shell/morganos-shell-preview.desktop" \
 install -m 644 "${REPO_ROOT}/desktop/sddm/morganos-glass/"* \
     "${AIROOTFS}/usr/share/sddm/themes/morganos-glass/"
 
-# Plasma Look-and-Feel, First-Login Applier & Wallpaper
+# Plasma Look-and-Feel, Desktop Theme, First-Login Applier & Wallpaper
 cp -r "${REPO_ROOT}/desktop/plasma/look-and-feel/org.morganos.liquidglass/." \
     "${AIROOTFS}/usr/share/plasma/look-and-feel/org.morganos.liquidglass/"
+cp -r "${REPO_ROOT}/desktop/plasma/desktoptheme/morganos-glass/." \
+    "${AIROOTFS}/usr/share/plasma/desktoptheme/morganos-glass/"
 install -m 755 "${REPO_ROOT}/desktop/plasma/apply-theme.sh" \
     "${AIROOTFS}/usr/share/morganos/apply-theme.sh"
 install -m 644 "${REPO_ROOT}/desktop/plasma/morganos-apply-theme.desktop" \

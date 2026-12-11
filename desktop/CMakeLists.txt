@@ -37,6 +37,10 @@ install(DIRECTORY plasma/look-and-feel/org.morganos.liquidglass
     DESTINATION "${CMAKE_INSTALL_DATADIR}/plasma/look-and-feel"
 )
 
+install(DIRECTORY plasma/desktoptheme/morganos-glass
+    DESTINATION "${CMAKE_INSTALL_DATADIR}/plasma/desktoptheme"
+)
+
 install(DIRECTORY
     plasma/plasmoids/org.morganos.calendar
     plasma/plasmoids/org.morganos.tasks

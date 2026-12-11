@@ -244,6 +244,18 @@ Window {
                         Text { id: bugLbl; anchors.centerIn: parent; text: "Save Bug Report"; color: "#FFFFFF"; font.pixelSize: 11; font.weight: Font.DemiBold }
                         MouseArea { anchors.fill: parent; onClicked: diagBridge.generateBugReport() }
                     }
+
+                    Rectangle {
+                        implicitWidth: srvLbl.implicitWidth + 20; height: 32; radius: Theme.radiusSmall
+                        color: diagBridge.reportServerRunning ? "#EF4444" : Theme.surfaceActive
+                        Text {
+                            id: srvLbl
+                            anchors.centerIn: parent
+                            text: diagBridge.reportServerRunning ? "Stop Share (:8000)" : "Share Report (:8000)"
+                            color: Theme.textPrimary; font.pixelSize: 11
+                        }
+                        MouseArea { anchors.fill: parent; onClicked: diagBridge.toggleReportServer() }
+                    }
                 }
             }
         }

@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "Plasma/Theme",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "MorganOS Project"
+            }
+        ],
+        "Description": "Liquid Glass translucent Plasma 6 desktop theme for MorganOS",
+        "Id": "morganos-glass",
+        "License": "GPL-3.0-or-later",
+        "Name": "MorganOS Glass",
+        "Version": "0.9.1"
+    }
+}

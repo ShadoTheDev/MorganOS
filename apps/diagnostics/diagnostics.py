@@ -6,9 +6,13 @@ from __future__ import annotations
 import json
 import os
 import shutil
+import socket
 import subprocess
 import sys
+import threading
 from datetime import datetime
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from PyQt6.QtCore import QObject, QUrl, pyqtProperty, pyqtSignal, pyqtSlot
@@ -49,7 +53,13 @@ class DiagnosticsBridge(QObject):
         self._logs: list[dict] = []
         self._health: dict = {}
         self._config = self._load_config()
+        self._httpd: ThreadingHTTPServer | None = None
+        self._http_thread: threading.Thread | None = None
         self.refreshAll()
+
+    @pyqtProperty(bool, notify=configChanged)
+    def reportServerRunning(self) -> bool:
+        return self._httpd is not None
 
     def _load_config(self) -> dict:
         if DIAG_CONFIG.is_file():
@@ -277,6 +287,42 @@ class DiagnosticsBridge(QObject):
         QGuiApplication.clipboard().setText(content[:12000])
         self.statusMessage.emit(f"Saved bug report to {report_file} (and copied to clipboard).")
 
+    @pyqtSlot()
+    def toggleReportServer(self) -> None:
+        if self._httpd is not None:
+            self._httpd.shutdown()
+            self._httpd.server_close()
+            self._httpd = None
+            self._http_thread = None
+            self.configChanged.emit()
+            self.statusMessage.emit("Stopped Bug Report HTTP server.")
+            return
+
+        self.generateBugReport()
+        desktop_dir = Path.home() / "Desktop"
+        handler = partial(SimpleHTTPRequestHandler, directory=str(desktop_dir))
+        try:
+            self._httpd = ThreadingHTTPServer(("0.0.0.0", 8000), handler)
+        except OSError as exc:
+            self._httpd = None
+            self.statusMessage.emit(f"Failed to start port 8000 server: {exc}")
+            return
+
+        self._http_thread = threading.Thread(target=self._httpd.serve_forever, daemon=True)
+        self._http_thread.start()
+        self.configChanged.emit()
+
+        local_ip = "127.0.0.1"
+        try:
+            with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+                s.connect(("1.1.1.1", 80))
+                local_ip = s.getsockname()[0]
+        except OSError:
+            pass
+        self.statusMessage.emit(
+            f"Serving ~/Desktop at http://127.0.0.1:8000 (NAT) or http://{local_ip}:8000"
+        )
+
 
 def main() -> int:
     app = QGuiApplication(sys.argv)
@@ -291,6 +337,7 @@ def main() -> int:
         engine.addImportPath(str(local_theme))
 
     bridge = DiagnosticsBridge()
+    app._bridge = bridge
     engine.rootContext().setContextProperty("diagBridge", bridge)
 
     qml_file = Path(__file__).resolve().parent / "DiagnosticsWindow.qml"
