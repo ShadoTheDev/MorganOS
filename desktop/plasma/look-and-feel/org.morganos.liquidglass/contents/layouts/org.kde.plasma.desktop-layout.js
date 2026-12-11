@@ -19,7 +19,6 @@ taskManager.writeConfig("launchers", [
     "applications:org.kde.dolphin.desktop",
     "applications:org.kde.konsole.desktop",
     "applications:morganos-app-manager.desktop",
-    "applications:morganos-control-center.desktop",
     "applications:morganos-diagnostics.desktop",
     "applications:morganos-settings.desktop",
     "applications:morganos-system-update.desktop"
@@ -42,5 +41,8 @@ for (var i = 0; i < desktopsArray.length; i++) {
     if (i === 0) {
         var cal = d.addWidget("org.morganos.calendar", 36, 36, 300, 320);
         var tasks = d.addWidget("org.morganos.tasks", 36, 376, 300, 320);
+        var geom = screenGeometry(d.screen);
+        var ccX = (geom && geom.width > 200) ? (geom.width - 72) : 1180;
+        d.addWidget("org.morganos.controlcenter", ccX, 24, 48, 48);
     }
 }

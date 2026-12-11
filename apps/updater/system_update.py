@@ -100,7 +100,25 @@ class SystemUpdateBridge(QObject):
     @pyqtSlot()
     def checkForUpdates(self) -> None:
         url = f"https://api.github.com/repos/{self.repoSlug}/releases/latest"
-        req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json", "User-Agent": "MorganOS-Updater"})
+        headers = {"Accept": "application/vnd.github+json", "User-Agent": "MorganOS-Updater"}
+        token = str(self._config.get("token") or os.environ.get("GITHUB_TOKEN") or "").strip()
+        if token:
+            headers["Authorization"] = f"Bearer {token}"
+        req = urllib.request.Request(url, headers=headers)
+
+        arch_updates_msg = ""
+        if shutil.which("pacman"):
+            try:
+                p_res = subprocess.run(["pacman", "-Qu"], capture_output=True, text=True, timeout=5)
+                pkgs = [l for l in p_res.stdout.splitlines() if l.strip()]
+                arch_updates_msg = (
+                    f"Arch base packages with pending updates: {len(pkgs)}"
+                    if pkgs
+                    else "Arch base packages: up to date"
+                )
+            except (OSError, subprocess.TimeoutExpired):
+                arch_updates_msg = "Arch base packages: unable to query pacman"
+
         try:
             with urllib.request.urlopen(req, timeout=8) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
@@ -109,10 +127,11 @@ class SystemUpdateBridge(QObject):
                 {"name": a.get("name", ""), "url": a.get("browser_download_url", ""), "size": a.get("size", 0)}
                 for a in data.get("assets", [])
             ]
+            body = str(data.get("body") or "No release notes provided.")
             self._latest_release = {
                 "tag": tag,
                 "name": str(data.get("name") or tag),
-                "changelog": str(data.get("body") or "No release notes provided."),
+                "changelog": f"{body}\n\n{arch_updates_msg}".strip(),
                 "publishedAt": str(data.get("published_at") or ""),
                 "assets": assets,
             }
@@ -122,15 +141,19 @@ class SystemUpdateBridge(QObject):
                 f"Update available: {tag}" if self._update_available else f"Up to date ({CURRENT_VERSION})."
             )
         except urllib.error.HTTPError as exc:
-            if exc.code == 404:
-                self._latest_release = {}
-                self._update_available = False
-                self.statusMessage.emit(f"No published GitHub Releases found yet for {self.repoSlug}.")
-            else:
-                self.statusMessage.emit(f"Update check failed (HTTP {exc.code}).")
+            msg = (
+                f"No published GitHub Releases found yet for {self.repoSlug} (or repo is private without token)."
+                if exc.code == 404
+                else f"GitHub release check failed (HTTP {exc.code})."
+            )
+            self._latest_release = {"changelog": f"{msg}\n\n{arch_updates_msg}".strip()}
+            self._update_available = False
+            self.statusMessage.emit(msg)
             _log_event(f"Update check HTTP error: {exc.code}")
         except (urllib.error.URLError, json.JSONDecodeError, OSError) as exc:
-            self.statusMessage.emit(f"Update check failed: {exc}")
+            msg = f"Update check failed: {exc}"
+            self._latest_release = {"changelog": f"{msg}\n\n{arch_updates_msg}".strip()}
+            self.statusMessage.emit(msg)
             _log_event(f"Update check error: {exc}")
         self.changed.emit()
 
@@ -228,6 +251,7 @@ def main() -> int:
         engine.addImportPath(str(local_theme))
 
     bridge = SystemUpdateBridge()
+    app._bridge = bridge
     engine.rootContext().setContextProperty("updateBridge", bridge)
 
     qml_file = Path(__file__).resolve().parent / "SystemUpdateWindow.qml"

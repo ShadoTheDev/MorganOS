@@ -58,6 +58,7 @@ qt6-declarative
 
 # KDE Plasma 6 Desktop Foundation
 plasma-desktop
+plasma5support
 plasma-nm
 plasma-pa
 plasma-systemmonitor

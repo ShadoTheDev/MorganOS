@@ -46,6 +46,8 @@ install -d \
     "${AIROOTFS}/usr/share/plasma/plasmoids/org.morganos.calendar/contents/ui" \
     "${AIROOTFS}/usr/share/plasma/plasmoids/org.morganos.tasks/contents/ui" \
     "${AIROOTFS}/usr/share/plasma/plasmoids/org.morganos.tasks/contents/config" \
+    "${AIROOTFS}/usr/share/plasma/plasmoids/org.morganos.controlcenter/contents/ui" \
+    "${AIROOTFS}/usr/share/plasma/plasmoids/org.morganos.controlcenter/contents/config" \
     "${AIROOTFS}/usr/share/wallpapers/MorganOSGlass/contents/images" \
     "${AIROOTFS}/usr/share/konsole" \
     "${AIROOTFS}/usr/share/morganos/control-center" \
@@ -84,25 +86,17 @@ install -m 644 "${REPO_ROOT}/desktop/plasma/morganos-apply-theme.desktop" \
 install -m 644 "${REPO_ROOT}/desktop/wallpaper/morganos-glass.svg" \
     "${AIROOTFS}/usr/share/wallpapers/MorganOSGlass/contents/images/1920x1080.svg"
 
-# Custom Plasma Widgets (Calendar & Tasks)
+# Custom Plasma Widgets (Calendar, Tasks & Built-in Control Center)
 cp -r "${REPO_ROOT}/desktop/plasma/plasmoids/org.morganos.calendar/." \
     "${AIROOTFS}/usr/share/plasma/plasmoids/org.morganos.calendar/"
 cp -r "${REPO_ROOT}/desktop/plasma/plasmoids/org.morganos.tasks/." \
     "${AIROOTFS}/usr/share/plasma/plasmoids/org.morganos.tasks/"
+cp -r "${REPO_ROOT}/desktop/plasma/plasmoids/org.morganos.controlcenter/." \
+    "${AIROOTFS}/usr/share/plasma/plasmoids/org.morganos.controlcenter/"
 
 # Liquid Glass Konsole Terminal Profile
 install -m 644 "${REPO_ROOT}/desktop/konsole/"* \
     "${AIROOTFS}/usr/share/konsole/"
-
-# Customizable iOS-style Control Center & Corner Circle Trigger
-install -m 755 "${REPO_ROOT}/apps/control-center/control_center.py" \
-    "${AIROOTFS}/usr/share/morganos/control-center/"
-install -m 644 "${REPO_ROOT}/apps/control-center/ControlCenterOverlay.qml" \
-    "${AIROOTFS}/usr/share/morganos/control-center/"
-install -m 644 "${REPO_ROOT}/apps/control-center/morganos-control-center.desktop" \
-    "${AIROOTFS}/etc/xdg/autostart/"
-install -m 644 "${REPO_ROOT}/apps/control-center/morganos-control-center.desktop" \
-    "${AIROOTFS}/usr/share/applications/"
 
 # System Monitor & Diagnostics
 install -m 755 "${REPO_ROOT}/apps/diagnostics/diagnostics.py" \

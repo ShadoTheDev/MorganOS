@@ -44,6 +44,7 @@ install(DIRECTORY plasma/desktoptheme/morganos-glass
 install(DIRECTORY
     plasma/plasmoids/org.morganos.calendar
     plasma/plasmoids/org.morganos.tasks
+    plasma/plasmoids/org.morganos.controlcenter
     DESTINATION "${CMAKE_INSTALL_DATADIR}/plasma/plasmoids"
 )
 
