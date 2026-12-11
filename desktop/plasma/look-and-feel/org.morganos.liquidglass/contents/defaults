@@ -4,6 +4,10 @@ ColorScheme=BreezeDark
 [plasmarc][Theme]
 name=morganos-glass
 
+[KSplash]
+Engine=KSplashQML
+Theme=org.morganos.liquidglass
+
 [Wallpaper]
 defaultWallpaperTheme=MorganOSGlass
 defaultFileSuffix=.svg

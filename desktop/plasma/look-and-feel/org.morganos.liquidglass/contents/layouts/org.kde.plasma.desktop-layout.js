@@ -39,10 +39,12 @@ for (var i = 0; i < desktopsArray.length; i++) {
     d.writeConfig("Image", "/usr/share/wallpapers/MorganOSGlass/contents/images/1920x1080.svg");
 
     if (i === 0) {
-        var cal = d.addWidget("org.morganos.calendar", 36, 36, 300, 320);
-        var tasks = d.addWidget("org.morganos.tasks", 36, 376, 300, 320);
         var geom = screenGeometry(d.screen);
-        var ccX = (geom && geom.width > 200) ? (geom.width - 72) : 1180;
-        d.addWidget("org.morganos.controlcenter", ccX, 24, 48, 48);
+        var screenW = (geom && geom.width > 400) ? geom.width : 1280;
+        var widgetX = screenW - 328;
+
+        d.addWidget("org.morganos.controlcenter", screenW - 72, 24, 48, 48);
+        d.addWidget("org.morganos.calendar", widgetX, 88, 300, 300);
+        d.addWidget("org.morganos.tasks", widgetX, 404, 300, 300);
     }
 }
