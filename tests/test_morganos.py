@@ -14,7 +14,11 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-if importlib.util.find_spec("PyQt6") is None:
+try:
+    from PyQt6.QtCore import QObject  # noqa: F401
+    from PyQt6.QtGui import QGuiApplication  # noqa: F401
+    from PyQt6.QtQml import QQmlApplicationEngine  # noqa: F401
+except (ImportError, OSError):
     pyqt6 = types.ModuleType("PyQt6")
     qtcore = types.ModuleType("PyQt6.QtCore")
     qtgui = types.ModuleType("PyQt6.QtGui")
