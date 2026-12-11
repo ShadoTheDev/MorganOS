@@ -22,4 +22,6 @@ file_permissions=(
   ["/etc/sudoers.d/wheel"]="0:0:0440"
   ["/root"]="0:0:0750"
   ["/home/morgan"]="1000:1000:0750"
+  ["/home/morgan/Desktop/morganos-diagnostics.desktop"]="1000:1000:0755"
+  ["/usr/share/morganos/apply-theme.sh"]="0:0:0755"
 )

@@ -35,7 +35,7 @@ Item {
         height: 44
         visible: true
         color: "transparent"
-        flags: Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Tool
+        flags: Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint
 
         x: systemBridge.corner === "top-left" ? 16 : (Screen.width - width - 16)
         y: 16
@@ -80,7 +80,7 @@ Item {
         height: contentCol.implicitHeight + Theme.spaceLG * 2
         visible: root.panelOpen
         color: "transparent"
-        flags: Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Popup
+        flags: Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint
 
         x: systemBridge.corner === "top-left" ? 16 : (Screen.width - width - 16)
         y: 68

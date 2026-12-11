@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
 import MorganOS.LiquidGlass
 
@@ -7,6 +8,10 @@ PlasmoidItem {
     id: root
 
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
+    Layout.minimumWidth: 260
+    Layout.minimumHeight: 280
+    Layout.preferredWidth: 300
+    Layout.preferredHeight: 320
 
     property date displayDate: new Date()
     property int viewYear: displayDate.getFullYear()
@@ -39,8 +44,9 @@ PlasmoidItem {
     preferredRepresentation: fullRepresentation
 
     fullRepresentation: GlassSurface {
-        implicitWidth: 280
-        implicitHeight: 300
+        anchors.fill: parent
+        implicitWidth: 300
+        implicitHeight: 320
         cornerRadius: Theme.radiusLarge
         elevated: true
 

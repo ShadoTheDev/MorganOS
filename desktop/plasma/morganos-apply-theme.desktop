@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
 Name=MorganOS Apply Liquid Glass Theme
-Exec=/usr/share/morganos/apply-theme.sh
+Exec=/usr/bin/bash /usr/share/morganos/apply-theme.sh
 Terminal=false
 X-KDE-autostart-phase=1
 OnlyShowIn=KDE;
