@@ -10,40 +10,17 @@ PlasmoidItem {
     id: root
 
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
+    preferredRepresentation: compactRepresentation
+    switchWidth: 240
+    switchHeight: 240
 
-    property bool wifiEnabled: true
-    property bool bluetoothEnabled: false
-    property bool nightLightEnabled: false
-    property real volumeLevel: 0.70
-    property real brightnessLevel: 0.85
-    property bool editMode: false
-
-    Plasma5Support.DataSource {
-        id: execSource
-        engine: "executable"
-        connectedSources: []
-        onNewData: (sourceName, data) => {
-            disconnectSource(sourceName)
-        }
-    }
-
-    function runCmd(cmd) {
-        execSource.connectSource(cmd)
-    }
-
-    function isTileEnabled(tileId) {
-        return String(Plasmoid.configuration.enabledTiles).split(",").indexOf(tileId) !== -1
-    }
-
-    function toggleTileVisible(tileId) {
-        var list = String(Plasmoid.configuration.enabledTiles).split(",").filter(t => t.length > 0)
-        var idx = list.indexOf(tileId)
-        if (idx !== -1) list.splice(idx, 1)
-        else list.push(tileId)
-        Plasmoid.configuration.enabledTiles = list.join(",")
-    }
+    Layout.minimumWidth: 44
+    Layout.minimumHeight: 44
+    Layout.preferredWidth: 48
+    Layout.preferredHeight: 48
 
     compactRepresentation: GlassSurface {
+        id: circleBtn
         implicitWidth: 44
         implicitHeight: 44
         cornerRadius: Theme.radiusPill
@@ -69,10 +46,45 @@ PlasmoidItem {
     }
 
     fullRepresentation: GlassSurface {
+        id: ccRoot
         implicitWidth: 340
         implicitHeight: 410
+        Layout.minimumWidth: 320
+        Layout.minimumHeight: 380
         cornerRadius: Theme.radiusLarge
         elevated: true
+
+        property bool wifiEnabled: true
+        property bool bluetoothEnabled: false
+        property bool nightLightEnabled: false
+        property real volumeLevel: 0.70
+        property real brightnessLevel: 0.85
+        property bool editMode: false
+
+        Plasma5Support.DataSource {
+            id: execSource
+            engine: "executable"
+            connectedSources: []
+            onNewData: (sourceName, data) => {
+                disconnectSource(sourceName)
+            }
+        }
+
+        function runCmd(cmd) {
+            execSource.connectSource(cmd)
+        }
+
+        function isTileEnabled(tileId) {
+            return String(Plasmoid.configuration.enabledTiles).split(",").indexOf(tileId) !== -1
+        }
+
+        function toggleTileVisible(tileId) {
+            var list = String(Plasmoid.configuration.enabledTiles).split(",").filter(t => t.length > 0)
+            var idx = list.indexOf(tileId)
+            if (idx !== -1) list.splice(idx, 1)
+            else list.push(tileId)
+            Plasmoid.configuration.enabledTiles = list.join(",")
+        }
 
         ColumnLayout {
             anchors.fill: parent
@@ -82,7 +94,7 @@ PlasmoidItem {
             RowLayout {
                 Layout.fillWidth: true
                 Text {
-                    text: root.editMode ? "Customize Controls" : "Control Center"
+                    text: ccRoot.editMode ? "Customize Controls" : "Control Center"
                     color: Theme.textPrimary
                     font.family: Theme.fontFamily
                     font.pixelSize: 15
@@ -93,22 +105,22 @@ PlasmoidItem {
                     implicitWidth: editLbl.implicitWidth + 20
                     height: 26
                     radius: Theme.radiusPill
-                    color: root.editMode ? Theme.accentColor : Theme.surfaceActive
+                    color: ccRoot.editMode ? Theme.accentColor : Theme.surfaceActive
                     Text {
                         id: editLbl
                         anchors.centerIn: parent
-                        text: root.editMode ? "Done" : "Edit"
-                        color: root.editMode ? "#FFFFFF" : Theme.textPrimary
+                        text: ccRoot.editMode ? "Done" : "Edit"
+                        color: ccRoot.editMode ? "#FFFFFF" : Theme.textPrimary
                         font.pixelSize: 11
                     }
-                    MouseArea { anchors.fill: parent; onClicked: root.editMode = !root.editMode }
+                    MouseArea { anchors.fill: parent; onClicked: ccRoot.editMode = !ccRoot.editMode }
                 }
             }
 
             RowLayout {
                 Layout.fillWidth: true
                 spacing: Theme.spaceXS
-                visible: root.editMode
+                visible: ccRoot.editMode
 
                 Rectangle {
                     Layout.fillWidth: true; height: 28; radius: Theme.radiusSmall
@@ -132,20 +144,20 @@ PlasmoidItem {
 
                 Repeater {
                     model: [
-                        { id: "wifi", title: "Wi-Fi", active: root.wifiEnabled },
-                        { id: "bluetooth", title: "Bluetooth", active: root.bluetoothEnabled },
-                        { id: "nightlight", title: "Night Light", active: root.nightLightEnabled },
+                        { id: "wifi", title: "Wi-Fi", active: ccRoot.wifiEnabled },
+                        { id: "bluetooth", title: "Bluetooth", active: ccRoot.bluetoothEnabled },
+                        { id: "nightlight", title: "Night Light", active: ccRoot.nightLightEnabled },
                         { id: "darkmode", title: Theme.darkMode ? "Dark Glass" : "Light Glass", active: Theme.darkMode }
                     ]
 
                     delegate: Rectangle {
                         required property var modelData
-                        readonly property bool shown: root.isTileEnabled(modelData.id)
-                        visible: root.editMode || shown
+                        readonly property bool shown: ccRoot.isTileEnabled(modelData.id)
+                        visible: ccRoot.editMode || shown
                         Layout.fillWidth: true
                         height: 58
                         radius: Theme.radiusMedium
-                        opacity: (root.editMode && !shown) ? 0.45 : 1.0
+                        opacity: (ccRoot.editMode && !shown) ? 0.45 : 1.0
                         color: modelData.active
                             ? Qt.rgba(Theme.accentColor.r, Theme.accentColor.g, Theme.accentColor.b, 0.30)
                             : Theme.surfaceActive
@@ -159,7 +171,7 @@ PlasmoidItem {
                             spacing: 2
                             Text { text: modelData.title; color: Theme.textPrimary; font.pixelSize: 13; font.weight: Font.Medium }
                             Text {
-                                text: root.editMode ? (shown ? "Shown" : "Hidden") : (modelData.active ? "On" : "Off")
+                                text: ccRoot.editMode ? (shown ? "Shown" : "Hidden") : (modelData.active ? "On" : "Off")
                                 color: Theme.textSecondary; font.pixelSize: 11
                             }
                         }
@@ -167,18 +179,18 @@ PlasmoidItem {
                         MouseArea {
                             anchors.fill: parent
                             onClicked: {
-                                if (root.editMode) {
-                                    root.toggleTileVisible(modelData.id)
+                                if (ccRoot.editMode) {
+                                    ccRoot.toggleTileVisible(modelData.id)
                                     return
                                 }
                                 if (modelData.id === "wifi") {
-                                    root.wifiEnabled = !root.wifiEnabled
-                                    root.runCmd("nmcli radio wifi " + (root.wifiEnabled ? "on" : "off"))
+                                    ccRoot.wifiEnabled = !ccRoot.wifiEnabled
+                                    ccRoot.runCmd("nmcli radio wifi " + (ccRoot.wifiEnabled ? "on" : "off"))
                                 } else if (modelData.id === "bluetooth") {
-                                    root.bluetoothEnabled = !root.bluetoothEnabled
-                                    root.runCmd("bluetoothctl power " + (root.bluetoothEnabled ? "on" : "off"))
+                                    ccRoot.bluetoothEnabled = !ccRoot.bluetoothEnabled
+                                    ccRoot.runCmd("bluetoothctl power " + (ccRoot.bluetoothEnabled ? "on" : "off"))
                                 } else if (modelData.id === "nightlight") {
-                                    root.nightLightEnabled = !root.nightLightEnabled
+                                    ccRoot.nightLightEnabled = !ccRoot.nightLightEnabled
                                 } else if (modelData.id === "darkmode") {
                                     Theme.darkMode = !Theme.darkMode
                                 }
@@ -200,10 +212,10 @@ PlasmoidItem {
                     Slider {
                         Layout.fillWidth: true
                         from: 0; to: 1
-                        value: root.volumeLevel
+                        value: ccRoot.volumeLevel
                         onMoved: {
-                            root.volumeLevel = value
-                            root.runCmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ " + value.toFixed(2))
+                            ccRoot.volumeLevel = value
+                            ccRoot.runCmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ " + value.toFixed(2))
                         }
                     }
                 }
@@ -215,10 +227,10 @@ PlasmoidItem {
                     Slider {
                         Layout.fillWidth: true
                         from: 0.1; to: 1
-                        value: root.brightnessLevel
+                        value: ccRoot.brightnessLevel
                         onMoved: {
-                            root.brightnessLevel = value
-                            root.runCmd("brightnessctl set " + Math.round(value * 100) + "%")
+                            ccRoot.brightnessLevel = value
+                            ccRoot.runCmd("brightnessctl set " + Math.round(value * 100) + "%")
                         }
                     }
                 }
